@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Control Center</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">◆</span>
+            <span>DevOps<span class="highlight">Center</span></span>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+        <nav>
+            <a href="#overview" class="nav-link active">▦ Overview</a>
+            <a href="#deployments" class="nav-link">⇧ Deployments</a>
+            <a href="#monitoring" class="nav-link">◉ Monitoring</a>
+            <a href="#activity" class="nav-link">◷ Activity Logs</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                Dashboard Online
+            </div>
+            <p>DevOps Control Center<br>Version 1.0.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Overview</p>
+                <h1>Dashboard Overview</h1>
+                <p class="subtitle">Monitor your CI/CD pipeline and deployment activity.</p>
+            </div>
+
+            <a class="github-button"
+               href="https://github.com/akhilapm55/github-actions-docker-cicd"
+               target="_blank">
+                GitHub Repository ↗
+            </a>
+        </header>
+
+        <section class="metrics-grid" id="overview">
+
+            <div class="metric-card">
+                <p>Repository</p>
+                <h2>Public</h2>
+                <span class="metric-note">GitHub project</span>
+            </div>
+
+            <div class="metric-card">
+                <p>CI/CD Platform</p>
+                <h2>GitHub Actions</h2>
+                <span class="metric-note">Automated pipeline</span>
+            </div>
+
+            <div class="metric-card">
+                <p>Container Registry</p>
+                <h2>Docker Hub</h2>
+                <span class="metric-note">Image publishing</span>
+            </div>
+
+            <div class="metric-card">
+                <p>Application</p>
+                <h2>Flask</h2>
+                <span class="metric-note">Python backend</span>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel" id="deployments">
+                <div class="panel-header">
+                    <div>
+                        <h3>GitHub Actions</h3>
+                        <p>Recent workflow executions</p>
+                    </div>
+                    <span class="live-label">LIVE DATA</span>
+                </div>
+
+                <div id="workflow-status" class="workflow-list">
+                    Loading workflow data...
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Deployment Pipeline</h3>
+                        <p>CI/CD workflow stages</p>
+                    </div>
+                </div>
+
+                <div class="pipeline">
+                    <div class="pipeline-step">
+                        <span class="step-icon">01</span>
+                        <div>
+                            <strong>Source Code</strong>
+                            <small>GitHub Repository</small>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-line"></div>
+
+                    <div class="pipeline-step">
+                        <span class="step-icon">02</span>
+                        <div>
+                            <strong>Automated Tests</strong>
+                            <small>Python + Pytest</small>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-line"></div>
+
+                    <div class="pipeline-step">
+                        <span class="step-icon">03</span>
+                        <div>
+                            <strong>Docker Build</strong>
+                            <small>Container image creation</small>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-line"></div>
+
+                    <div class="pipeline-step">
+                        <span class="step-icon">04</span>
+                        <div>
+                            <strong>Docker Hub</strong>
+                            <small>Image publishing</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-grid" id="monitoring">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>System Monitoring</h3>
+                        <p>Local demonstration metrics</p>
+                    </div>
+                    <span class="demo-label">DEMO DATA</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="systemChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Container Information</h3>
+                        <p>Docker Hub image</p>
+                    </div>
+                </div>
+
+                <div class="container-info">
+                    <p>IMAGE NAME</p>
+                    <strong>akhilapm55/devops-control-center</strong>
+
+                    <p>AVAILABLE TAGS</p>
+                    <span class="tag">latest</span>
+
+                    <p>REGISTRY</p>
+                    <strong>Docker Hub</strong>
+
+                    <a href="https://hub.docker.com/r/akhilapm55/devops-control-center"
+                       target="_blank">
+                        View Docker Image ↗
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel activity-panel" id="activity">
+            <div class="panel-header">
+                <div>
+                    <h3>Recent Activity</h3>
+                    <p>Latest GitHub workflow activity</p>
+                </div>
+            </div>
+
+            <div id="activity-list">
+                Loading activity...
+            </div>
+        </section>
+
+        <footer>
+            <p>DevOps Control Center · Built with Flask, Docker and GitHub Actions</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
