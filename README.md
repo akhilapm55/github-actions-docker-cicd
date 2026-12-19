@@ -1,3 +1,4 @@
+<img width="1896" height="875" alt="Capture" src="https://github.com/user-attachments/assets/edebf873-695b-4d7d-8410-977bccdcaf79" />
 # DevOps Control Center
 
 A DevOps portfolio project demonstrating automated testing, Docker containerization, CI/CD pipelines, and GitHub Pages deployment.
